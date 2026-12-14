@@ -14,12 +14,15 @@ Two independent enforcements read it: :func:`is_open` (the tick gate, wall-clock
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 # ---------------------------------------------------------------- part 1: legacy day shape (values unchanged)
-LEGACY_TZ = "America/New_York"
+# FORK PATCH (bucharest-tz): Ruby's clock is an operator choice, not hardcoded.
+# Default stays upstream's America/New_York so the upstream test suite stays green.
+LEGACY_TZ = os.environ.get("RUBY_TZ") or "America/New_York"
 CRON_TICK_LEGACY = "*/30 8-22 * * *"          # installed tick grid before v4 (fires 08:00-22:30)
 WEEKDAY_BAND = (time(8, 0), time(19, 0))
 EVENING_BAND = (time(19, 0), time(23, 0))

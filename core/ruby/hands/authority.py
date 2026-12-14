@@ -47,7 +47,7 @@ CLOCK_SKEW = timedelta(seconds=300)
 MAX_GRANT_BYTES = 4096
 MAX_GRANT_FILES = 512
 HOLD, STOP = "HOLD", "STOP"
-LOCAL_TZ = "America/New_York"   # plan grants never outlive the local day (same zone as ruby.schedule)
+LOCAL_TZ = os.environ.get("RUBY_TZ") or "America/New_York"   # FORK PATCH (bucharest-tz): same knob as ruby.hours; same zone as ruby.schedule
 
 INTERNAL_SOURCES = frozenset({"todoist", "calendar", "reminders", "weather", "travel", "almanac", "dayplan",
                               "user"})

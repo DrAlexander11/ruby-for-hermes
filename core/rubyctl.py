@@ -230,7 +230,12 @@ def plugin_sources() -> dict[str, Path]:
 
 
 def spec() -> dict:
-    return json.loads((REPO / "jobs" / "jobs.json").read_text(encoding="utf-8"))
+    spec = json.loads((REPO / "jobs" / "jobs.json").read_text(encoding="utf-8"))
+    tz = os.environ.get("RUBY_TZ")            # FORK PATCH (bucharest-tz): pin cron jobs to Ruby's clock
+    if tz:
+        for job in spec.get("jobs", ()):
+            job["timezone"] = tz
+    return spec
 
 
 def paths(home: Path) -> dict:
