@@ -50,7 +50,8 @@ CLOCK_SKEW = timedelta(seconds=300)
 MAX_GRANT_BYTES = 4096
 MAX_GRANT_FILES = 512
 HOLD, STOP = "HOLD", "STOP"
-LOCAL_TZ = "America/New_York"   # legacy default of plan_grant_expiry; Ruby's issuer passes the user's validated zone
+LOCAL_TZ = os.environ.get("RUBY_TZ") or "America/New_York"   # FORK PATCH (bucharest-tz): legacy default of plan_grant_expiry; same knob as ruby.hours
+
 
 INTERNAL_SOURCES = frozenset({"todoist", "calendar", "reminders", "weather", "travel", "almanac", "dayplan",
                               "user"})

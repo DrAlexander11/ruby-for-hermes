@@ -241,6 +241,7 @@ def schedule_view(sched: dict | None, st: str, now: datetime) -> dict | None:
             "timezone": _zone_name(), "repeats": "daily"}
 
 
+
 def preview_schedule(sched: dict | None, now: datetime, *, base_level: str, base_nudges: dict) -> dict | None:
     if sched is None:
         return None
@@ -315,7 +316,7 @@ def describe() -> dict:
 
 def describe_schedule() -> dict:
     return {"allowed": list(SCHEDULE_ALLOWED), "default": dict(SCHEDULE_DEFAULT), "min_minutes": 15,
-            "states": list(SCHEDULE_STATES), "repeats": "daily", "timezone": "America/New_York"}
+            "states": list(SCHEDULE_STATES), "repeats": "daily", "timezone": _h.LEGACY_TZ}   # FORK PATCH (bucharest-tz)
 
 
 # ---------- frozen optional behavior / suppression / next check-in view (ruby-controls-behavior/v1) ----------
